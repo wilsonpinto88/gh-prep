@@ -31,6 +31,10 @@ button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
 .brand{color:var(--text);text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.01em}
 .brand .mono{color:var(--accent)}.brand-dim{color:var(--muted);font-weight:500}
+.brand-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.exam-switch{display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface)}
+.exam-switch button{min-height:40px;padding:6px 14px;border:0;border-radius:var(--r-sm);background:transparent;color:var(--muted);font:600 13px var(--mono);cursor:pointer}
+.exam-switch button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tabbar);font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

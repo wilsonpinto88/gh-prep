@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION when the precache list changes.
-const VERSION = "gh300-v10";
+const VERSION = "gh300-v12";
 const INFOGRAPHICS = [
   "01-responsible-ai-ethics-and-safe-usage",
   "02-github-copilot-fundamentals-plans-and-core-features",
@@ -15,9 +15,23 @@ const INFOGRAPHICS = [
   "12-agents-cli-metrics-and-advanced-operational-capabilities",
   "13-customize-and-extend-copilot",
   "14-copilot-cli-and-organization-administration",
+  "gh600/01-agents-in-the-sdlc",
+  "gh600/02-planning-boundaries-and-autonomy",
+  "gh600/03-agent-tools-and-least-privilege",
+  "gh600/04-mcp-servers-registries-and-allow-lists",
+  "gh600/05-agent-execution-environments-and-ci",
+  "gh600/06-safe-execution-errors-and-traceability",
+  "gh600/07-agent-memory-strategies",
+  "gh600/08-state-drift-and-continuity",
+  "gh600/09-evaluation-signals-and-quality-gates",
+  "gh600/10-failure-analysis-and-tuning",
+  "gh600/11-multi-agent-orchestration-and-isolation",
+  "gh600/12-multi-agent-observability-recovery-lifecycle",
+  "gh600/13-risk-based-autonomy",
+  "gh600/14-guardrails-least-privilege-and-accountability",
 ].map((n) => `infographics/${n}.infographic.html`);
 const CORE = [
-  "./", "index.html", "style.css", "app.js", "questions.js", "questions-extra.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+  "./", "index.html", "style.css", "app.js", "questions.js", "questions-extra.js", "gh600/build.js", "gh600/questions-d1.js", "gh600/questions-d2.js", "gh600/questions-d3.js", "gh600/questions-d4.js", "gh600/questions-d5.js", "gh600/questions-d6.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "infographics/assets/scroll-fx.css", "infographics/assets/scroll-fx.js", "infographics/assets/visuals.css",
   ...INFOGRAPHICS,
 ];

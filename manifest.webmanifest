@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "GH-300 Practice",
-  "short_name": "GH-300",
-  "description": "GH-300 GitHub Copilot exam practice: infographics and quizzes.",
+  "name": "GitHub Exam Practice",
+  "short_name": "GH Prep",
+  "description": "GitHub GH-300 and GH-600 exam practice: infographics and quizzes.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

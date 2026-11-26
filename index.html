@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>GH-300 Practice</title>
+<title>GitHub Exam Practice</title>
 <meta name="theme-color" content="#0e0f14" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
-<meta name="description" content="GH-300 GitHub Copilot exam practice: infographics and quizzes.">
+<meta name="description" content="GitHub GH-300 and GH-600 exam practice: infographics and quizzes.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -15,7 +15,13 @@
 <body>
 <a class="skip" href="#app">Skip to content</a>
 <header class="top">
-  <a href="#/" class="brand"><span class="mono">&gt;_</span> GH-300 <span class="brand-dim">Practice</span></a>
+  <div class="brand-row">
+    <a href="#/" class="brand"><span class="mono">&gt;_</span> <span class="brand-dim">Practice</span></a>
+    <div class="exam-switch" role="group" aria-label="Exam">
+      <button type="button" data-exam="gh300">GH-300</button>
+      <button type="button" data-exam="gh600">GH-600</button>
+    </div>
+  </div>
   <nav class="tabs" aria-label="Main">
     <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Practice</span></a>
     <a href="#/study" data-tab="study"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/></svg><span>Study</span></a>
@@ -27,6 +33,13 @@
 <noscript><p style="padding:16px">This app needs JavaScript.</p></noscript>
 <script src="questions.js"></script>
 <script src="questions-extra.js"></script>
+<script src="gh600/build.js"></script>
+<script src="gh600/questions-d1.js"></script>
+<script src="gh600/questions-d2.js"></script>
+<script src="gh600/questions-d3.js"></script>
+<script src="gh600/questions-d4.js"></script>
+<script src="gh600/questions-d5.js"></script>
+<script src="gh600/questions-d6.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,7 +1,6 @@
 (() => {
   "use strict";
-  const TESTS = window.GH300_TESTS;
-  const INFOGRAPHICS = [
+  const GH300_INFOGRAPHICS = [
     ["01-responsible-ai-ethics-and-safe-usage", "Responsible AI & Safe Usage"],
     ["02-github-copilot-fundamentals-plans-and-core-features", "Fundamentals, Plans & Core Features"],
     ["03-copilot-in-the-ide-suggestions-chat-inline-chat-and-edits", "Copilot in the IDE"],
@@ -17,9 +16,25 @@
     ["13-customize-and-extend-copilot", "Customize & Extend: Instructions, Prompt Files, Sub-agents"],
     ["14-copilot-cli-and-organization-administration", "Copilot CLI & Org Admin: Policies, Audit Log, REST API"],
   ];
+  const GH600_INFOGRAPHICS = [
+    ["gh600/01-agents-in-the-sdlc", "Agents in the SDLC"],
+    ["gh600/02-planning-boundaries-and-autonomy", "Planning Boundaries & Observability"],
+    ["gh600/03-agent-tools-and-least-privilege", "Agent Tools & Least Privilege"],
+    ["gh600/04-mcp-servers-registries-and-allow-lists", "MCP Servers, Registries & Allow Lists"],
+    ["gh600/05-agent-execution-environments-and-ci", "Execution Environments & CI"],
+    ["gh600/06-safe-execution-errors-and-traceability", "Safe Execution, Errors & Traceability"],
+    ["gh600/07-agent-memory-strategies", "Agent Memory Strategies"],
+    ["gh600/08-state-drift-and-continuity", "State, Drift & Continuity"],
+    ["gh600/09-evaluation-signals-and-quality-gates", "Evaluation Signals & Quality Gates"],
+    ["gh600/10-failure-analysis-and-tuning", "Failure Analysis & Tuning"],
+    ["gh600/11-multi-agent-orchestration-and-isolation", "Orchestration & Isolation"],
+    ["gh600/12-multi-agent-observability-recovery-lifecycle", "Multi-Agent Observability, Recovery & Lifecycle"],
+    ["gh600/13-risk-based-autonomy", "Risk-Based Autonomy"],
+    ["gh600/14-guardrails-least-privilege-and-accountability", "Guardrails & Accountability"],
+  ];
   // Theme of each practice test, derived from its questions. Kept here (not in
   // the question data) so regenerating questions.js does not drop them.
-  const TITLES = {
+  const GH300_TITLES = {
     1: "Responsible AI & Basics",
     2: "Plans & Administration",
     3: "Data, Privacy & Plans",
@@ -33,7 +48,39 @@
     11: "Customization & Sub-agents",
     12: "Copilot CLI & Org Admin",
   };
-  const K = { progress: "gh300:progress:v1", session: "gh300:session:v2", flags: "gh300:flags:v1" };
+  const GH600_TITLES = {
+    1: "Agents in the SDLC",
+    2: "Autonomy, Artifacts & Oversight",
+    3: "Agent Tools & MCP Setup",
+    4: "MCP Governance & Environments",
+    5: "CI, Safe Execution & Traceability",
+    6: "Memory Strategies",
+    7: "State, Drift & Continuity",
+    8: "Success Criteria & Signals",
+    9: "Failure Analysis & Tuning",
+    10: "Orchestration & Conflicts",
+    11: "Observability, Recovery & Lifecycle",
+    12: "Risk & Autonomy Levels",
+    13: "Guardrails & Accountability",
+  };
+
+  // ---------- exams ----------
+  const EXAMS = {
+    gh300: { code: "GH-300", tests: window.GH300_TESTS, infographics: GH300_INFOGRAPHICS, titles: GH300_TITLES, note: "" },
+    gh600: { code: "GH-600", tests: window.GH600_TESTS, infographics: GH600_INFOGRAPHICS, titles: GH600_TITLES, note: "" },
+  };
+  const EXAM_KEY = "exam:selected";
+  // ?exam=gh600 (used by infographic links) wins over the saved choice.
+  let asked = new URLSearchParams(location.search).get("exam");
+  if (!Object.hasOwn(EXAMS, asked || "")) asked = null;
+  let saved = null;
+  try { saved = localStorage.getItem(EXAM_KEY); } catch { /* storage unavailable */ }
+  const examId = asked || (Object.hasOwn(EXAMS, saved || "") ? saved : "gh300");
+  const remember = (id) => { try { localStorage.setItem(EXAM_KEY, id); } catch { /* storage unavailable */ } };
+  if (asked) { remember(asked); history.replaceState(null, "", location.pathname + location.hash); }
+  const { code: CODE, tests: TESTS, infographics: INFOGRAPHICS, titles: TITLES, note: NOTE } = EXAMS[examId];
+  // Each exam keeps its own progress. GH-300 keys are unchanged.
+  const K = { progress: `${examId}:progress:v1`, session: `${examId}:session:v2`, flags: `${examId}:flags:v1` };
   const app = document.getElementById("app");
   const sr = document.getElementById("sr");
 
@@ -52,6 +99,7 @@
   // ---------- helpers ----------
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const fmt = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const srcLink = (q) => (q.ref ? `<p><a href="${esc(q.ref)}" target="_blank" rel="noopener">Source</a></p>` : "");
   const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const announce = (m) => { sr.textContent = ""; setTimeout(() => { sr.textContent = m; }, 30); };
   const svg = (d, extra = "") => `<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}><path d="${d}"/></svg>`;
@@ -95,7 +143,7 @@
 
   // ---------- views ----------
   function home() {
-    document.title = "Practice · GH-300";
+    document.title = `Practice · ${CODE}`;
     const p = rd(K.progress, {}), f = rd(K.flags, {});
     const s = stats(p);
     const sess = rd(K.session, null);
@@ -106,6 +154,7 @@
     const pct = (s.correct / all.length) * 100;
     app.innerHTML = `
       <h1 tabindex="-1" data-focus>Practice</h1>
+      ${NOTE ? `<p class="muted">${esc(NOTE)}</p>` : ""}
       <section class="hero" aria-label="Overall progress">
         ${ring(pct, `${Math.round(pct)}%`, `${s.correct} of ${all.length} questions answered correctly`)}
         <div class="stats">
@@ -134,15 +183,16 @@
   }
 
   function study() {
-    document.title = "Study · GH-300";
+    document.title = `Study · ${CODE}`;
     app.innerHTML = `
       <h1 tabindex="-1" data-focus>Study</h1>
       <p class="muted">${INFOGRAPHICS.length} infographics covering the exam domains.</p>
-      <div class="rows">${INFOGRAPHICS.map(([f, n], i) => `<a class="row" href="infographics/${f}.infographic.html"><span class="no mono">${pad(i + 1)}</span><span class="grow">${esc(n)}</span><span class="end" aria-hidden="true">&rsaquo;</span></a>`).join("")}</div>`;
+      ${NOTE ? `<p class="muted">${esc(NOTE)}</p>` : ""}
+      <div class="rows">${INFOGRAPHICS.map(([f, n], i) => `<a class="row" href="infographics/${f}.infographic.html"><span class="no mono">${/\d\d(?=-)/.exec(f)[0]}</span><span class="grow">${esc(n)}</span><span class="end" aria-hidden="true">&rsaquo;</span></a>`).join("")}</div>`;
   }
 
   function progress() {
-    document.title = "Progress · GH-300";
+    document.title = `Progress · ${CODE}`;
     const p = rd(K.progress, {}), f = rd(K.flags, {});
     const s = stats(p);
     app.innerHTML = `
@@ -165,8 +215,8 @@
       <button class="btn ghost" id="reset" ${s.answered || Object.keys(f).length ? "" : "disabled"}>Reset progress…</button>
       <dialog id="dlg" aria-labelledby="dlg-t">
         <form method="dialog">
-          <h2 id="dlg-t">Delete all progress?</h2>
-          <p>This removes ${s.answered} answers, your flags and the current quiz from this device. It can't be undone.</p>
+          <h2 id="dlg-t">Delete ${CODE} progress?</h2>
+          <p>This removes ${s.answered} answers, your flags and the current ${CODE} quiz from this device. It can't be undone.</p>
           <div class="stack">
             <button class="btn danger" value="ok">Delete progress</button>
             <button class="btn ghost" value="cancel">Keep progress</button>
@@ -186,7 +236,7 @@
     if (!s || !qs.length) { location.replace("#/"); return; }
     if (s.done) { results(s, qs); return; }
     s.i = Math.min(s.i, qs.length - 1);
-    document.title = `${s.label} · GH-300`;
+    document.title = `${s.label} · ${CODE}`;
 
     const render = () => {
       const q = qs[s.i];
@@ -241,7 +291,7 @@
         });
         const pr = rd(K.progress, {}); pr[q.uid] = { ok: lastOk }; wr(K.progress, pr);
         const answerText = q.correct.join(", ");
-        document.getElementById("fb").innerHTML = `<div class="exp ${lastOk ? "ok" : "no"}" tabindex="-1" id="exp"><div class="verdict ${lastOk ? "ok" : "no"}">${lastOk ? ICON.check + "Correct" : ICON.x + "Incorrect — answer: " + esc(answerText)}</div><p class="exp-title">Why</p>${fmt(q.explanation)}</div>`;
+        document.getElementById("fb").innerHTML = `<div class="exp ${lastOk ? "ok" : "no"}" tabindex="-1" id="exp"><div class="verdict ${lastOk ? "ok" : "no"}">${lastOk ? ICON.check + "Correct" : ICON.x + "Incorrect — answer: " + esc(answerText)}</div><p class="exp-title">Why</p>${fmt(q.explanation)}${srcLink(q)}</div>`;
         const bar = document.getElementById("bar");
         bar.setAttribute("aria-valuenow", s.i + 1);
         bar.firstElementChild.style.width = `${((s.i + 1) / qs.length) * 100}%`;
@@ -284,7 +334,7 @@
   }
 
   function results(s, qs) {
-    document.title = `Results · GH-300`;
+    document.title = `Results · ${CODE}`;
     const pct = Math.round((s.correct / qs.length) * 100);
     const pass = pct >= 70;
     const missed = s.missed.map((id) => byId.get(id)).filter(Boolean);
@@ -296,7 +346,7 @@
       </div>
       ${missed.length ? `<h2>Missed (${missed.length})</h2><div class="review">${missed.map((q) => `
         <details><summary>${fmt(q.stem.length > 140 ? q.stem.slice(0, 140) + "…" : q.stem)}</summary>
-        <div class="body"><p><strong>Answer: ${q.correct.map((k) => `${k}. ${esc(q.options.find((o) => o.key === k)?.text || "")}`).join("; ")}</strong></p>${fmt(q.explanation)}</div></details>`).join("")}</div>` : ""}
+        <div class="body"><p><strong>Answer: ${q.correct.map((k) => `${k}. ${esc(q.options.find((o) => o.key === k)?.text || "")}`).join("; ")}</strong></p>${fmt(q.explanation)}${srcLink(q)}</div></details>`).join("")}</div>` : ""}
       <div class="stack">
         ${missed.length ? `<button class="btn" id="retry">Retry ${missed.length} missed</button>` : ""}
         <button class="btn ${missed.length ? "ghost" : ""}" data-start="mixed">New random 20</button>
@@ -326,6 +376,15 @@
     else home();
     focusHeading();
   }
+  document.querySelectorAll("[data-exam]").forEach((b) => {
+    b.setAttribute("aria-pressed", b.dataset.exam === examId);
+    b.onclick = () => {
+      if (b.dataset.exam === examId) return;
+      // A full reload rebuilds all per-exam data; start on the Practice tab.
+      remember(b.dataset.exam);
+      location.replace(`${location.pathname}?exam=${b.dataset.exam}#/`);
+    };
+  });
   window.addEventListener("hashchange", route);
   route();
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
