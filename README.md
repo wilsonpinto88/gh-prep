@@ -1,4 +1,4 @@
-# GitHub Exam Practice (GH-300, GH-600)
+# GH Prep (GH-300, GH-600)
 
 Mobile-first web app for studying the GitHub Copilot (GH-300) exam: 14 infographics and 315 practice questions with explanations. Progress is stored locally in the browser; works offline after first load.
 

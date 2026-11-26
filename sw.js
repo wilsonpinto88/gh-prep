@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION when the precache list changes.
-const VERSION = "gh300-v12";
+const VERSION = "ghprep-v13";
 const INFOGRAPHICS = [
   "01-responsible-ai-ethics-and-safe-usage",
   "02-github-copilot-fundamentals-plans-and-core-features",
