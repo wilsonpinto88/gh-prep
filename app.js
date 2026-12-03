@@ -62,6 +62,8 @@
     11: "Observability, Recovery & Lifecycle",
     12: "Risk & Autonomy Levels",
     13: "Guardrails & Accountability",
+    14: "Scenario: New Service to Release",
+    15: "Scenario: Regulated Product at Scale",
   };
 
   // ---------- exams ----------
@@ -254,6 +256,7 @@
         <div class="bar" id="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="${qs.length}" aria-valuenow="${s.i}"><i style="width:${(s.i / qs.length) * 100}%"></i></div>
         <article class="q">
           <p class="eyebrow">Question ${s.i + 1} of ${qs.length} · Test ${pad(q.test)} #${q.id}</p>
+          ${q.context ? `<p class="scenario">${fmt(q.context)}</p>` : ""}
           <h1 class="stem" tabindex="-1" data-focus>${fmt(q.stem)}</h1>
           ${multi ? `<p class="hint" id="hint">Select ${need} answers · <span id="cnt">0</span>/${need}</p>` : ""}
           <div class="opts" role="group" aria-label="Answer options">${q.options.map((o) => `<button class="opt" data-k="${o.key}" aria-pressed="false"><span class="key mono">${o.key}</span><span class="txt">${fmt(o.text)}</span><span class="mark" aria-hidden="true"></span></button>`).join("")}</div>
@@ -346,7 +349,7 @@
       </div>
       ${missed.length ? `<h2>Missed (${missed.length})</h2><div class="review">${missed.map((q) => `
         <details><summary>${fmt(q.stem.length > 140 ? q.stem.slice(0, 140) + "…" : q.stem)}</summary>
-        <div class="body"><p><strong>Answer: ${q.correct.map((k) => `${k}. ${esc(q.options.find((o) => o.key === k)?.text || "")}`).join("; ")}</strong></p>${fmt(q.explanation)}${srcLink(q)}</div></details>`).join("")}</div>` : ""}
+        <div class="body">${q.context ? `<p class="scenario">${fmt(q.context)}</p>` : ""}<p>${fmt(q.stem)}</p><p><strong>Answer: ${q.correct.map((k) => `${k}. ${esc(q.options.find((o) => o.key === k)?.text || "")}`).join("; ")}</strong></p>${fmt(q.explanation)}${srcLink(q)}</div></details>`).join("")}</div>` : ""}
       <div class="stack">
         ${missed.length ? `<button class="btn" id="retry">Retry ${missed.length} missed</button>` : ""}
         <button class="btn ${missed.length ? "ghost" : ""}" data-start="mixed">New random 20</button>

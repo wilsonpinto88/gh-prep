@@ -1,7 +1,7 @@
 // Integrity check for the GH-600 question bank. Usage: node scripts/check-gh600.mjs [--long]
 import { readFileSync } from "node:fs";
 globalThis.window = {};
-for (const f of ["build", ...[1, 2, 3, 4, 5, 6].map((d) => `questions-d${d}`)]) {
+for (const f of ["build", ...[1, 2, 3, 4, 5, 6].map((d) => `questions-d${d}`), "questions-scenarios"]) {
   (0, eval)(readFileSync(`gh600/${f}.js`, "utf8"));
   globalThis.gh600Test = window.gh600Test;
 }

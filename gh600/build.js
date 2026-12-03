@@ -53,6 +53,9 @@
     lMaintain: "https://learn.microsoft.com/en-us/training/modules/governance-guardrails-operations/7-maintain-governance-operational-reliability",
   };
 
+  REF.oidc = "https://docs.github.com/en/actions/concepts/security/openid-connect";
+  REF.revert = "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request";
+
   const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   const build = (rows) => rows.map(([stem, right, wrong, explanation, ref], i) => {
     const mixed = [...right.map((text) => [text, true]), ...wrong.map((text) => [text, false])]
@@ -68,5 +71,5 @@
   });
   window.GH600_TESTS = [];
   // Test numbers are fixed per domain, so saved progress stays stable.
-  window.gh600Test = (test, rows) => window.GH600_TESTS.push({ test, questions: build(rows) });
+  window.gh600Test = (test, rows, context) => window.GH600_TESTS.push({ test, questions: build(rows).map((q) => (context ? { ...q, context } : q)) });
 })();

@@ -6,7 +6,7 @@ Study material originates from [ElmentorProgram/gh300](https://github.com/Elment
 
 ## GH-600
 
-Use the header switch to choose an exam. Progress is stored separately per exam. GH-600 (Developing in Agentic AI Systems) has 315 practice questions (tests 1–13) and 14 infographics, covering all six domains in proportion to their exam weight.
+Use the header switch to choose an exam. Progress is stored separately per exam. GH-600 (Developing in Agentic AI Systems) has 345 practice questions (tests 1–13 by domain, tests 14–15 as end-to-end project scenarios) and 14 infographics, covering all six domains in proportion to their exam weight.
 
 Questions are original, written from the [official study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-600), Microsoft Learn and GitHub Docs (checked 2026-11-26). Each one links to its source. Exam dump sites are deliberately not used. Edit `gh600/questions-d1.js` to `questions-d6.js` for questions (run `node scripts/check-gh600.mjs` to validate) and `scripts/build-gh600-infographics.mjs` for infographics, then run `node scripts/build-gh600-infographics.mjs`.
 

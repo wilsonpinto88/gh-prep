@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION when the precache list changes.
-const VERSION = "ghprep-v13";
+const VERSION = "ghprep-v14";
 const INFOGRAPHICS = [
   "01-responsible-ai-ethics-and-safe-usage",
   "02-github-copilot-fundamentals-plans-and-core-features",
@@ -31,7 +31,7 @@ const INFOGRAPHICS = [
   "gh600/14-guardrails-least-privilege-and-accountability",
 ].map((n) => `infographics/${n}.infographic.html`);
 const CORE = [
-  "./", "index.html", "style.css", "app.js", "questions.js", "questions-extra.js", "gh600/build.js", "gh600/questions-d1.js", "gh600/questions-d2.js", "gh600/questions-d3.js", "gh600/questions-d4.js", "gh600/questions-d5.js", "gh600/questions-d6.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+  "./", "index.html", "style.css", "app.js", "questions.js", "questions-extra.js", "gh600/build.js", "gh600/questions-d1.js", "gh600/questions-d2.js", "gh600/questions-d3.js", "gh600/questions-d4.js", "gh600/questions-d5.js", "gh600/questions-d6.js", "gh600/questions-scenarios.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "infographics/assets/scroll-fx.css", "infographics/assets/scroll-fx.js", "infographics/assets/visuals.css",
   ...INFOGRAPHICS,
 ];
